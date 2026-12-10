@@ -35,7 +35,9 @@
   var marquee = document.querySelector('[data-marquee] .marquee__track');
   var reveals = Array.prototype.slice.call(document.querySelectorAll('[data-p]'));
   var tiles = Array.prototype.slice.call(document.querySelectorAll('[data-tile]'));
-  var counter = document.querySelector('[data-count]');
+  var counters = Array.prototype.slice.call(document.querySelectorAll('[data-count]'));
+  var frame = document.querySelector('[data-frame]');
+  var bio = frame.closest('section');
   var pin = document.querySelector('[data-pin]');
   var track = pin.querySelector('.maisons__track');
   var mImgs = Array.prototype.slice.call(track.querySelectorAll('img'));
@@ -95,10 +97,15 @@
     }
 
     // Count-up
-    if (counter) {
-      var cr = parseFloat(counter.closest('[data-p]').style.getPropertyValue('--r')) || 0;
-      counter.textContent = Math.round(12 * cr);
-    }
+    counters.forEach(function (c) {
+      var cr = parseFloat(c.closest('[data-p]').style.getPropertyValue('--r')) || 0;
+      c.textContent = Math.round(parseInt(c.getAttribute('data-count'), 10) * cr);
+    });
+
+    // Bio photo frame: corners grow toward each other over the first stretch of the section, and shrink back on the way up
+    var br = bio.getBoundingClientRect();
+    var k = clamp((vh * 0.55 - br.top) / (vh * 0.9));
+    frame.style.setProperty('--k', (1 - Math.pow(1 - k, 3)).toFixed(4));
 
     // Maisons: vertical scroll moves the row sideways
     var pr2 = pin.getBoundingClientRect();

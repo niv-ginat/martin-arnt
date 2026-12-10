@@ -16,7 +16,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Inter+Tight:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="images/hero-kitchen.jpg" media="(min-width: 761px)">
 <link rel="preload" as="image" href="images/hero-kitchen-portrait.jpg" media="(max-width: 760px)">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 
@@ -63,7 +63,8 @@
 
   <!-- BIO -->
   <section class="bio" id="about">
-    <figure class="bio__photo" data-p>
+    <figure class="bio__photo" data-p data-frame>
+      <span class="corner corner--tl" aria-hidden="true"></span><span class="corner corner--tr" aria-hidden="true"></span><span class="corner corner--bl" aria-hidden="true"></span><span class="corner corner--br" aria-hidden="true"></span>
       <div class="bio__frame"><img src="images/martin-stove.jpg" alt="Martin Arnt stirring a sauce in a copper pan at the stove" loading="lazy" width="1218" height="1292"></div>
       <figcaption>In the kitchen</figcaption>
     </figure>
@@ -73,6 +74,7 @@
       <p data-p>Twelve years ago, he left France to build a new life in America, driven by ambition, energy, and a deep love for his&nbsp;roots.</p>
       <p data-p>Since then, he has turned his American dream into reality by creating and developing several restaurant and bar concepts, with a passion for bringing French cuisine, culture, and hospitality to American&nbsp;soil.</p>
       <p data-p>His establishments have received multiple awards and recognitions from the public, as well as appreciation from respected chefs and celebrities.</p>
+      <p class="bio__now" data-p>You can currently find him in the kitchen of <em>Renaissance French Bistro</em> in Pensacola.</p>
     </div>
   </section>
 
@@ -80,7 +82,20 @@
   <section class="facts" aria-label="At a glance">
     <div class="fact" data-p><span class="fact__n">1990</span><span class="fact__l">Born in Paris</span></div>
     <div class="fact" data-p><span class="fact__n"><span data-count="12">12</span> yrs</span><span class="fact__l">Building in America</span></div>
-    <div class="fact" data-p><span class="fact__n fact__n--word">Renaissance</span><span class="fact__l">French Bistro, Pensacola — where you’ll find him today</span></div>
+    <div class="fact" data-p><span class="fact__n" data-count="4">4</span><span class="fact__l">Restaurants built</span></div>
+    <div class="fact" data-p><span class="fact__n" data-count="3">3</span><span class="fact__l">Bars built</span></div>
+  </section>
+
+  <!-- ACCOLADES -->
+  <section class="awards" aria-labelledby="awards-h">
+    <p class="label" id="awards-h" data-p>Voted by the public</p>
+    <ul class="awards__list">
+      <li data-p><span class="awards__x">2×</span>Best New Restaurant</li>
+      <li data-p><span class="awards__x">2×</span>Best French Restaurant</li>
+      <li data-p><span class="awards__x">1×</span>Best Restaurant</li>
+      <li data-p><span class="awards__x">1×</span>Best Wine List</li>
+      <li data-p><span class="awards__x">1×</span>Best New Bar</li>
+    </ul>
   </section>
 
   <!-- CUISINE: editorial collage, mixed sizes, each piece arrives as you scroll -->
@@ -147,6 +162,6 @@
   <a href="#top">Back to top ↑</a>
 </footer>
 
-<script src="main.js?v=3"></script>
+<script src="main.js?v=5"></script>
 </body>
 </html>
