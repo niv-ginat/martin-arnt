@@ -7,36 +7,60 @@
 <meta name="description" content="Martin Arnt is a Paris-born chef and entrepreneur bringing French cuisine, culture and hospitality to America.">
 <meta property="og:title" content="Martin Arnt — Chef &amp; Entrepreneur">
 <meta property="og:description" content="Paris-born chef and entrepreneur bringing French cuisine, culture and hospitality to America.">
-<meta property="og:image" content="https://martinarnt.com/images/hero-1280.jpg">
+<meta property="og:image" content="https://martinarnt.com/images/og.jpg">
 <meta property="og:url" content="https://martinarnt.com/">
-<meta name="theme-color" content="#14110e">
+<meta name="theme-color" content="#120f0c">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="images/hero.jpg" imagesrcset="images/hero-1280.jpg 1280w, images/hero.jpg 2560w" imagesizes="100vw">
-<link rel="stylesheet" href="style.css?v=2">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Inter+Tight:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="images/hero-kitchen.jpg" media="(min-width: 761px)">
+<link rel="preload" as="image" href="images/hero-kitchen-portrait.jpg" media="(max-width: 760px)">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 
-<!-- HERO: tall track, sticky stage; scroll drives the reveal (and reverses it) -->
+<div class="grain" aria-hidden="true"></div>
+
+<nav class="nav" aria-label="Main">
+  <a class="nav__mark" href="#top" aria-label="Back to top">M<span>A</span></a>
+  <div class="nav__links">
+    <a href="#about">About</a>
+    <a href="#cuisine">Cuisine</a>
+    <a href="#maisons">Maisons</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO: sticky stage; scroll drives zoom, letter spread and fade, and reverses them -->
 <header class="hero" id="top" data-track>
   <div class="hero__stage">
-    <img class="hero__img" src="images/hero.jpg" srcset="images/hero-1280.jpg 1280w, images/hero.jpg 2560w" sizes="100vw" alt="A dimly lit French bar with brass lamps and a long wooden counter">
+    <picture>
+      <source media="(max-width: 760px)" srcset="images/hero-kitchen-portrait.jpg">
+      <img class="hero__img" src="images/hero-kitchen.jpg" alt="Martin Arnt in his chef's whites in a busy restaurant kitchen" width="1536" height="1024">
+    </picture>
     <div class="hero__shade"></div>
-    <div class="hero__logo">
-      <p class="hero__kicker"><span>Chef</span><span class="dot">·</span><span>Entrepreneur</span><span class="dot">·</span><span>Paris&#8202;—&#8202;America</span></p>
-      <h1 class="logo" aria-label="Martin Arnt">
-        <span class="logo__word" aria-hidden="true"><span>M</span><span>A</span><span>R</span><span>T</span><span>I</span><span>N</span></span>
-        <span class="logo__word" aria-hidden="true"><span>A</span><span>R</span><span>N</span><span>T</span></span>
-      </h1>
-      <span class="hero__rule"></span>
-    </div>
-    <a class="hero__cue" href="#about" aria-label="Scroll to about"><span></span></a>
+
+    <p class="hero__side hero__side--r"><span>Chef · Entrepreneur · Paris</span><i class="tricolore" aria-hidden="true"></i><span>Pensacola</span></p>
+
+    <h1 class="logo" aria-label="Martin Arnt">
+      <span class="logo__row logo__row--a" aria-hidden="true"><span>M</span><span>a</span><span>r</span><span>t</span><span>i</span><span>n</span></span>
+      <span class="logo__row logo__row--b" aria-hidden="true"><span>A</span><span>r</span><span>n</span><span>t</span></span>
+    </h1>
+    <a class="hero__cue" href="#about">Scroll<span></span></a>
   </div>
 </header>
 
 <main>
+  <!-- MARQUEE: moves with the scroll, both ways -->
+  <div class="marquee" aria-hidden="true" data-marquee>
+    <div class="marquee__track">
+      <span>Cuisine <i>·</i> Culture <i>·</i> Hospitalité <i>·</i> Paris <em>→</em> Pensacola <i>·</i></span>
+      <span>Cuisine <i>·</i> Culture <i>·</i> Hospitalité <i>·</i> Paris <em>→</em> Pensacola <i>·</i></span>
+      <span>Cuisine <i>·</i> Culture <i>·</i> Hospitalité <i>·</i> Paris <em>→</em> Pensacola <i>·</i></span>
+    </div>
+  </div>
+
   <!-- BIO -->
   <section class="bio" id="about">
     <figure class="bio__photo" data-p>
@@ -44,42 +68,73 @@
       <figcaption>Renaissance French Bistro, Pensacola</figcaption>
     </figure>
     <div class="bio__text">
-      <p class="eyebrow" data-p>About</p>
+      <p class="label" data-p>About</p>
       <p class="bio__lead" data-p>Martin Arnt is a chef, entrepreneur, and father, born in Paris, France, in&nbsp;1990.</p>
       <p data-p>Twelve years ago, he left France to build a new life in America, driven by ambition, energy, and a deep love for his&nbsp;roots.</p>
       <p data-p>Since then, he has turned his American dream into reality by creating and developing several restaurant and bar concepts, with a passion for bringing French cuisine, culture, and hospitality to American&nbsp;soil.</p>
-      <p data-p>His establishments have received multiple awards and recognitions from the public, as well as appreciation from respected chefs and celebrities. Through it all, his French roots remain at the heart of everything he&nbsp;creates.</p>
-      <p class="bio__now" data-p>You can currently find him in the kitchen of <em>Renaissance French Bistro</em> in Pensacola.</p>
+      <p data-p>His establishments have received multiple awards and recognitions from the public, as well as appreciation from respected chefs and celebrities.</p>
     </div>
   </section>
 
-  <!-- CASCADE -->
-  <!-- Wireframe mode: remove "cascade--wireframe" to show the real photos again -->
-  <section class="cascade cascade--wireframe" aria-label="Photographs">
-    <div class="cascade__grid" id="cascade">
-      <figure class="shot"><img src="images/snapper.jpg" alt="Red snapper in a cast-iron skillet with shrimp, tomatoes and rosemary" loading="lazy" width="981" height="1309"></figure>
-      <figure class="shot"><img src="images/table.jpg" alt="Table set with gold-rimmed plates and glassware at Renaissance" loading="lazy" width="1800" height="1201"></figure>
-      <figure class="shot"><img src="images/mushrooms.jpg" alt="Wild mushrooms in a wooden crate" loading="lazy" width="1086" height="1448"></figure>
-      <figure class="shot"><img src="images/dining.jpg" alt="Renaissance dining room with green banquettes and a gilded mirror" loading="lazy" width="1800" height="1201"></figure>
-      <figure class="shot"><img src="images/lamb.jpg" alt="Braised lamb shank with potatoes and chanterelles" loading="lazy" width="1086" height="1448"></figure>
-      <figure class="shot"><img src="images/bar-green.jpg" alt="Long bar with green leather stools and vintage posters" loading="lazy" width="1800" height="1200"></figure>
-      <figure class="shot"><img src="images/duck.jpg" alt="Duck leg confit with micro greens and edible flowers" loading="lazy" width="1086" height="1448"></figure>
-      <figure class="shot"><img src="images/chandeliers.jpg" alt="Cocktail bar with gold chandeliers and a marble counter" loading="lazy" width="1600" height="1067"></figure>
-      <figure class="shot"><img src="images/tenderloin.jpg" alt="Pepper-crusted tenderloin in a brass pan" loading="lazy" width="1086" height="1448"></figure>
-      <figure class="shot"><img src="images/flowers.jpg" alt="A heap of colorful edible flowers" loading="lazy" width="1086" height="1448"></figure>
-      <figure class="shot"><img src="images/scallop.jpg" alt="Scallop crudo with radish and caviar served in the shell" loading="lazy" width="1086" height="1448"></figure>
-      <figure class="shot"><img src="images/red-curtains.jpg" alt="Wine bar with red velvet curtains and a pressed-tin ceiling" loading="lazy" width="1600" height="1067"></figure>
-      <figure class="shot"><img src="images/octopus.jpg" alt="Grilled octopus and langoustines with red rice" loading="lazy" width="1800" height="1200"></figure>
-      <figure class="shot"><img src="images/crab.jpg" alt="Crab timbale topped with caviar and pansies" loading="lazy" width="1200" height="1600"></figure>
-      <figure class="shot"><img src="images/art-nouveau.jpg" alt="Art Nouveau wine bar with tiffany lamps" loading="lazy" width="1600" height="1067"></figure>
-      <figure class="shot"><img src="images/salmon.jpg" alt="Salmon with asparagus and beurre blanc in a blue bowl" loading="lazy" width="1086" height="1448"></figure>
-      <figure class="shot"><img src="images/daylight.jpg" alt="Bright bistro dining room with rattan chairs" loading="lazy" width="1800" height="1200"></figure>
+  <!-- FACTS -->
+  <section class="facts" aria-label="At a glance">
+    <div class="fact" data-p><span class="fact__n">1990</span><span class="fact__l">Born in Paris</span></div>
+    <div class="fact" data-p><span class="fact__n"><span data-count="12">12</span> yrs</span><span class="fact__l">Building in America</span></div>
+    <div class="fact" data-p><span class="fact__n fact__n--word">Renaissance</span><span class="fact__l">French Bistro, Pensacola — where you’ll find him today</span></div>
+  </section>
+
+  <!-- CUISINE: editorial collage, mixed sizes, each piece arrives as you scroll -->
+  <section class="cuisine" id="cuisine">
+    <header class="sec-head" data-p>
+      <p class="label">La Cuisine</p>
+      <h2>French at heart,<br><em>made in America.</em></h2>
+    </header>
+
+    <div class="collage">
+      <figure class="tile" data-tile data-speed="-.05" data-dir="up"    style="--c:1/span 5;--row:1;--mc:1/span 5"><img src="images/snapper.jpg" alt="Red snapper in a cast-iron skillet with shrimp, tomatoes and rosemary" loading="lazy" width="981" height="1309"></figure>
+      <figure class="tile" data-tile data-speed=".08" data-dir="right"  style="--c:7/span 4;--row:1;--mt:14vw;--mc:2/span 5;--mmt:0"><img src="images/mushrooms.jpg" alt="Wild mushrooms in a wooden crate" loading="lazy" width="1086" height="1448"></figure>
+      <figure class="tile" data-tile data-speed="-.02" data-dir="left"  style="--c:2/span 7;--row:2;--mt:6vw;--mc:1/span 6"><img src="images/octopus.jpg" alt="Grilled octopus and langoustines with red rice" loading="lazy" width="1800" height="1200"></figure>
+      <figure class="tile tile--sm" data-tile data-speed=".12" data-dir="up" style="--c:10/span 3;--row:2;--mt:20vw;--mc:3/span 4"><img src="images/flowers.jpg" alt="A heap of colorful edible flowers" loading="lazy" width="1086" height="1448"></figure>
+
+      <blockquote class="pull" data-p style="--c:2/span 10;--row:3;--mc:1/span 6">
+        <p>Through it all, his French roots remain at the heart of everything he&nbsp;creates.</p>
+      </blockquote>
+
+      <figure class="tile" data-tile data-speed="-.04" data-dir="up"    style="--c:1/span 4;--row:4;--mc:1/span 4"><img src="images/duck.jpg" alt="Duck leg confit with micro greens and edible flowers" loading="lazy" width="1086" height="1448"></figure>
+      <figure class="tile" data-tile data-speed=".06" data-dir="down"   style="--c:5/span 4;--row:4;--mt:14vw;--mc:3/span 4"><img src="images/crab.jpg" alt="Crab timbale topped with caviar and pansies" loading="lazy" width="1200" height="1600"></figure>
+      <figure class="tile" data-tile data-speed="-.08" data-dir="right" style="--c:9/span 4;--row:4;--mt:4vw;--mc:1/span 4"><img src="images/tenderloin.jpg" alt="Pepper-crusted tenderloin in a brass pan" loading="lazy" width="1086" height="1448"></figure>
+
+      <figure class="tile tile--wide" data-tile data-speed=".03" data-dir="left" style="--c:1/span 7;--row:5;--mt:8vw;--mc:1/span 6"><img src="images/table.jpg" alt="Table set with gold-rimmed plates and glassware at Renaissance" loading="lazy" width="1800" height="1201"></figure>
+      <figure class="tile tile--sm" data-tile data-speed="-.1" data-dir="up" style="--c:9/span 3;--row:5;--mt:2vw;--mc:3/span 4"><img src="images/scallop.jpg" alt="Scallop crudo with radish and caviar served in the shell" loading="lazy" width="1086" height="1448"></figure>
+
+      <figure class="tile" data-tile data-speed=".05" data-dir="up"     style="--c:3/span 4;--row:6;--mt:4vw;--mc:1/span 4"><img src="images/lamb.jpg" alt="Braised lamb shank with potatoes and chanterelles" loading="lazy" width="1086" height="1448"></figure>
+      <figure class="tile" data-tile data-speed="-.06" data-dir="left"  style="--c:8/span 4;--row:6;--mt:18vw;--mc:3/span 4"><img src="images/salmon.jpg" alt="Salmon with asparagus and beurre blanc in a blue bowl" loading="lazy" width="1086" height="1448"></figure>
+    </div>
+  </section>
+
+  <!-- MAISONS: pinned; vertical scroll slides the row sideways (and back) -->
+  <section class="maisons" id="maisons" data-pin>
+    <div class="maisons__stage">
+      <header class="maisons__head">
+        <p class="label">Les Maisons</p>
+        <h2>Restaurant<br>&amp; bar <em>concepts</em></h2>
+        <div class="maisons__bar"><span></span></div>
+      </header>
+      <div class="maisons__track">
+        <figure class="m m--tall"><img src="images/melvil.jpg" alt="Dimly lit bar with brass lamps and a long wooden counter" loading="lazy" width="1800" height="1200"></figure>
+        <figure class="m"><img src="images/bar-green.jpg" alt="Long bar with green leather stools and vintage posters" loading="lazy" width="1800" height="1200"></figure>
+        <figure class="m m--low"><img src="images/chandeliers.jpg" alt="Cocktail bar with gold chandeliers and a marble counter" loading="lazy" width="1600" height="1067"></figure>
+        <figure class="m m--tall"><img src="images/red-curtains.jpg" alt="Wine bar with red velvet curtains and a pressed-tin ceiling" loading="lazy" width="1600" height="1067"></figure>
+        <figure class="m"><img src="images/art-nouveau.jpg" alt="Art Nouveau wine bar with tiffany lamps" loading="lazy" width="1600" height="1067"></figure>
+        <figure class="m m--low"><img src="images/dining.jpg" alt="Renaissance dining room with green banquettes and a gilded mirror" loading="lazy" width="1800" height="1201"></figure>
+        <figure class="m m--tall"><img src="images/daylight.jpg" alt="Bright bistro dining room in daylight" loading="lazy" width="1800" height="1200"></figure>
+      </div>
     </div>
   </section>
 
   <!-- CONTACT -->
   <section class="contact" id="contact" data-p>
-    <p class="eyebrow">Contact</p>
+    <i class="tricolore tricolore--h" aria-hidden="true"></i>
     <h2 class="contact__title">Bonjour.</h2>
     <p class="contact__line">For collaborations, events and the many projects to come.</p>
     <a class="contact__mail" href="mailto:chef@martinarnt.com">chef@martinarnt.com</a>
@@ -87,11 +142,11 @@
 </main>
 
 <footer class="foot">
-  <span class="foot__mark">MA</span>
+  <span class="foot__mark">M<span>A</span></span>
   <span>© <span id="yr">2026</span> Martin Arnt</span>
   <a href="#top">Back to top ↑</a>
 </footer>
 
-<script src="main.js?v=2"></script>
+<script src="main.js?v=3"></script>
 </body>
 </html>
