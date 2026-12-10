@@ -88,7 +88,7 @@ h1,h2{margin:0;font-weight:400}
   max-width:1400px;margin:0 auto;padding:clamp(80px,12vw,180px) var(--g) clamp(60px,8vw,110px)}
 .bio__photo{margin:0;position:sticky;top:14vh}
 .bio__frame{overflow:hidden;aspect-ratio:4/5;clip-path:inset(calc((1 - var(--r))*100%) 0 0 0)}
-.bio__frame img{width:100%;height:100%;object-fit:cover;object-position:22% 50%;transform:scale(calc(1.3 - var(--r)*.3))}
+.bio__frame img{width:100%;height:100%;object-fit:cover;object-position:35% 40%;transform:scale(calc(1.3 - var(--r)*.3))}
 .bio__photo figcaption{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--cream-dim);margin-top:14px;opacity:var(--r)}
 .bio__text{padding-top:clamp(0px,10vh,120px)}
 .bio__text p{font-size:clamp(17px,1.35vw,20px);line-height:1.7;margin:0 0 1.2em;max-width:34em;color:var(--cream-dim)}
