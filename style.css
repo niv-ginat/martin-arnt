@@ -42,8 +42,11 @@ h1,h2{margin:0;font-weight:400}
 .nav__mark{font-family:var(--serif);font-size:26px;text-decoration:none;letter-spacing:.02em}
 .nav__mark span,.foot__mark span{font-style:italic;color:var(--brass)}
 .nav__links{display:flex;gap:clamp(16px,3vw,40px);font-size:12px;letter-spacing:.2em;text-transform:uppercase}
-.nav__links a{text-decoration:none;color:var(--cream-dim);transition:color .3s}
+.nav__links a{position:relative;text-decoration:none;color:var(--cream-dim);padding-bottom:6px;transition:color .3s}
+.nav__links a::after{content:"";position:absolute;left:0;right:.2em;bottom:0;height:1px;background:var(--brass);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
 .nav__links a:hover{color:var(--cream)}
+.nav__links a.is-active{color:var(--cream)}
+.nav__links a.is-active::after{transform:scaleX(1)}
 
 /* ───────── HERO ───────── */
 .hero{--h:0;position:relative;height:230vh;height:230svh}
@@ -104,6 +107,7 @@ h1,h2{margin:0;font-weight:400}
 .bio__text{padding-top:clamp(0px,10vh,120px)}
 .bio__text p{font-size:clamp(17px,1.35vw,20px);line-height:1.7;margin:0 0 1.2em;max-width:34em;color:var(--cream-dim)}
 .bio__text [data-p]{opacity:calc(.06 + var(--r)*.94);transform:translateY(calc((1 - var(--r))*40px))}
+.bio__text .label{font-size:12px;line-height:1.6;color:var(--brass);max-width:none;margin:0 0 22px}
 .bio__text .bio__lead{font-family:var(--serif);font-size:clamp(30px,3.3vw,52px);line-height:1.12;color:var(--cream);margin-bottom:.8em;letter-spacing:-.01em}
 
 /* ───────── FACTS ───────── */
@@ -143,6 +147,7 @@ h1,h2{margin:0;font-weight:400}
 .tile[data-dir="right"]{clip-path:inset(0 0 0 calc((1 - var(--r))*100%))}
 .tile:hover img{filter:brightness(1.08)}
 .pull{margin:clamp(30px,6vw,100px) 0;text-align:center}
+.pull .tricolore--h{margin-bottom:clamp(28px,3vw,44px);transform-origin:center}
 .pull p{font-family:var(--serif);font-style:italic;font-size:clamp(30px,4.4vw,70px);line-height:1.12;letter-spacing:-.01em;margin:0;text-wrap:balance}
 .pull .w{opacity:.12;transition:opacity .35s,color .35s}
 .pull .w.on{opacity:1}
@@ -157,7 +162,12 @@ h1,h2{margin:0;font-weight:400}
 .maisons__bar{width:180px;height:1px;background:rgba(241,232,216,.18);margin-top:28px}
 .maisons__bar span{display:block;height:100%;background:var(--brass);transform-origin:left;transform:scaleX(var(--m))}
 .maisons__track{display:flex;align-items:center;gap:clamp(18px,3vw,48px);padding-left:max(42vw,470px);padding-right:var(--g);will-change:transform}
-.m{margin:0;flex:none;height:50vh;overflow:hidden;background:var(--ink-2)}
+.m{--k:0;position:relative;margin:0;flex:none;height:50vh}
+.m__img{height:100%;overflow:hidden;background:var(--ink-2)}
+/* outer frame, like the bio photo: drawn from the four corners while the photo sits in the middle of the screen */
+.m .corner{width:calc(50% + 14px);height:calc(50% + 14px)}
+.m .corner--tl{left:-14px;top:-14px}.m .corner--tr{right:-14px;top:-14px}
+.m .corner--bl{left:-14px;bottom:-14px}.m .corner--br{right:-14px;bottom:-14px}
 .m img{height:100%;width:auto;max-width:none;transform:scale(1.08) translateX(var(--px,0px))}
 .m--tall{height:64vh;align-self:flex-end;margin-bottom:6vh}
 .m--low{height:40vh;align-self:flex-start;margin-top:14vh}
@@ -197,6 +207,8 @@ h1,h2{margin:0;font-weight:400}
   .maisons__head h2{font-size:clamp(40px,11vw,60px)}
   .maisons__head{width:auto;right:0;bottom:auto;padding:90px var(--g) 24px;background:linear-gradient(var(--ink) 85%,rgba(18,15,12,0))}
   .maisons__track{padding-left:var(--g);margin-top:22vh}
+  .m .corner{width:calc(50% + 9px);height:calc(50% + 9px)}
+  .m .corner--tl,.m .corner--bl{left:-9px}.m .corner--tr,.m .corner--br{right:-9px}.m .corner--tl,.m .corner--tr{top:-9px}.m .corner--bl,.m .corner--br{bottom:-9px}
   .m{height:38vh}.m--tall{height:46vh;margin-bottom:0}.m--low{height:30vh;margin-top:0}
   .foot{flex-direction:column;gap:10px}
 }
@@ -207,7 +219,7 @@ h1,h2{margin:0;font-weight:400}
   .grain{animation:none}
   .hero{height:100svh;--h:0!important}
   [data-p],[data-tile]{--r:1!important}
-  .bio__photo{--k:1!important}
+  .bio__photo,.m{--k:1!important}
   .logo__row > span,.hero__side,.hero__img{animation:none;opacity:1;transform:none}
   .tile{transform:none!important}
   .pull .w{opacity:1}

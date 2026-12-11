@@ -31,6 +31,8 @@
 
   var clamp = function (v) { return v < 0 ? 0 : v > 1 ? 1 : v; };
   var nav = document.querySelector('.nav');
+  var navLinks = Array.prototype.slice.call(nav.querySelectorAll('.nav__links a'));
+  var navTargets = navLinks.map(function (a) { return document.querySelector(a.getAttribute('href')); });
   var hero = document.querySelector('[data-track]');
   var marquee = document.querySelector('[data-marquee] .marquee__track');
   var reveals = Array.prototype.slice.call(document.querySelectorAll('[data-p]'));
@@ -41,7 +43,8 @@
   var pin = document.querySelector('[data-pin]');
   var track = pin.querySelector('.maisons__track');
   var mImgs = Array.prototype.slice.call(track.querySelectorAll('img'));
-  var phone = false, travel = 0, ticking = false;
+  var head = pin.querySelector('.maisons__head');
+  var phone = false, travel = 0, headW = 0, ticking = false;
 
   tiles.forEach(function (t) { t._y = 0; t._s = parseFloat(t.getAttribute('data-speed')) || 0; });
 
@@ -49,6 +52,7 @@
   function sizePin() {
     phone = window.innerWidth <= 760;
     travel = Math.max(0, track.scrollWidth - window.innerWidth);
+    headW = phone ? 0 : head.offsetWidth * 0.86;
     pin.style.height = (window.innerHeight + travel * (phone ? 1.1 : 1) + window.innerHeight * 0.35) + 'px';
   }
 
@@ -61,6 +65,12 @@
     var h = clamp(-hr.top / (hr.height - vh));
     hero.style.setProperty('--h', h.toFixed(4));
     nav.classList.toggle('is-on', h > 0.92);
+
+    // Active menu link: the last section whose top has passed 40% of the screen
+    var active = -1;
+    navTargets.forEach(function (t, i) { if (t && t.getBoundingClientRect().top <= vh * 0.4) active = i; });
+    if (window.innerHeight + window.scrollY >= doc.scrollHeight - 4) active = navTargets.length - 1;
+    navLinks.forEach(function (a, i) { a.classList.toggle('is-active', i === active); });
 
     // Marquee drifts left as you go down, right as you go up
     var mr = marquee.parentNode.getBoundingClientRect();
@@ -113,9 +123,15 @@
     pin.style.setProperty('--m', m.toFixed(4));
     track.style.transform = 'translate3d(' + (-m * travel).toFixed(1) + 'px,0,0)';
     mImgs.forEach(function (img, i) {
-      var b = img.parentNode.getBoundingClientRect();
+      var fig = img.parentNode.parentNode, b = fig.getBoundingClientRect();
       var c = (b.left + b.width / 2) / window.innerWidth - 0.5; // -0.5 … 0.5 across the screen
       img.style.setProperty('--px', (c * -40).toFixed(1) + 'px');
+      // inner frame: full when the photo is centred in the open area, shrinking as it moves away either side
+      var mid = phone ? window.innerWidth / 2 : (headW + window.innerWidth) / 2;
+      var span = phone ? window.innerWidth * 0.55 : (window.innerWidth - headW) * 0.45;
+      var d = Math.abs(b.left + b.width / 2 - mid) / span;
+      var k = clamp(1 - d);
+      fig.style.setProperty('--k', (1 - Math.pow(1 - k, 3)).toFixed(4));
     });
   }
 
