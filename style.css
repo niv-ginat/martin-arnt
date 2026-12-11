@@ -13,7 +13,7 @@
 }
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
-body{margin:0;background:var(--ink) url(images/wallpaper.svg) repeat fixed;background-size:120px 160px;color:var(--cream);font-family:var(--sans);font-weight:300;font-size:17px;line-height:1.6;
+body{margin:0;background:var(--ink) url(images/wallpaper.svg?v=2) repeat fixed;background-size:120px 160px;color:var(--cream);font-family:var(--sans);font-weight:300;font-size:17px;line-height:1.6;
   -webkit-font-smoothing:antialiased;overflow-x:clip}
 img{display:block;max-width:100%;height:auto}
 a{color:inherit}
@@ -86,7 +86,7 @@ h1,h2{margin:0;font-weight:400}
 .marquee{position:relative;z-index:2;overflow:hidden;padding:clamp(24px,4vw,48px) 0;border-block:1px solid rgba(194,162,101,.22)}
 .marquee__track{display:flex;width:max-content;font-family:var(--serif);font-size:clamp(44px,8vw,128px);line-height:1;white-space:nowrap;will-change:transform}
 .marquee__track span{padding-right:.4em}
-.marquee__track i{font-style:normal;color:var(--brass);padding:0 .25em}
+.marquee__track .fleur{display:inline-block;width:.6em;height:.62em;margin:0 .3em;vertical-align:.02em;fill:var(--brass)}
 .marquee__track em{font-style:italic;color:transparent;-webkit-text-stroke:1px var(--cream)}
 
 /* ───────── BIO ───────── */
@@ -164,7 +164,7 @@ h1,h2{margin:0;font-weight:400}
 .maisons{position:relative;height:300vh;--m:0}
 .maisons__stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;align-items:center}
 .maisons__head{position:absolute;left:0;top:0;bottom:0;z-index:2;width:max(40vw,440px);padding:clamp(84px,13vh,140px) 5vw 0 var(--g);
-  background:url(images/wallpaper.svg) repeat fixed 0 0/120px 160px,linear-gradient(90deg,var(--ink) 0,var(--ink) 86%,rgba(18,15,12,0) 100%)}
+  background:url(images/wallpaper.svg?v=2) repeat fixed 0 0/120px 160px,linear-gradient(90deg,var(--ink) 0,var(--ink) 86%,rgba(18,15,12,0) 100%)}
 .maisons__head h2{font-size:clamp(40px,4.8vw,84px)}
 .maisons__bar{width:180px;height:1px;background:rgba(241,232,216,.18);margin-top:28px}
 .maisons__bar span{display:block;height:100%;background:var(--brass);transform-origin:left;transform:scaleX(var(--m))}
@@ -213,7 +213,7 @@ h1,h2{margin:0;font-weight:400}
   .tile,.pull{grid-column:var(--mc);grid-row:auto;margin-top:var(--mmt,0)}
   .maisons{height:260vh}
   .maisons__head h2{font-size:clamp(40px,11vw,60px)}
-  .maisons__head{width:auto;right:0;bottom:auto;padding:90px var(--g) 24px;background:url(images/wallpaper.svg) repeat fixed 0 0/120px 160px,linear-gradient(var(--ink) 85%,rgba(18,15,12,0))}
+  .maisons__head{width:auto;right:0;bottom:auto;padding:90px var(--g) 24px;background:url(images/wallpaper.svg?v=2) repeat fixed 0 0/120px 160px,linear-gradient(var(--ink) 85%,rgba(18,15,12,0))}
   .maisons__track{padding-left:var(--g);margin-top:22vh}
   .m .corner{width:calc(50% + 9px);height:calc(50% + 9px)}
   .m .corner--tl,.m .corner--bl{left:-9px}.m .corner--tr,.m .corner--br{right:-9px}.m .corner--tl,.m .corner--tr{top:-9px}.m .corner--bl,.m .corner--br{bottom:-9px}
