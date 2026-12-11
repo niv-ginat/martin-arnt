@@ -1,12 +1,12 @@
 /* Martin Arnt — martinarnt.com
    VOICE: a Parisian chef's private menu card — dark, warm, confident, few words.
-   TYPE: Bodoni Moda (French didone, high contrast) for the name and headlines; Inter Tight for small text.
+   TYPE: EB Garamond (classic French Garamond) for the name and headlines; Inter Tight for small text.
    COLOUR: near-black kitchen night, warm cream type, brass accent, a thin bleu-blanc-rouge thread.
    MOTION: everything is a function of scroll position, so it plays forward going down and rewinds going up. */
 :root{
   --ink:#120f0c; --ink-2:#1b1713; --cream:#f1e8d8; --cream-dim:#b6ab98; --brass:#c2a265;
   --bleu:#2a4d9b; --rouge:#c8102e;
-  --serif:"Bodoni Moda","Didot","Bodoni 72",Georgia,serif;
+  --serif:"EB Garamond","Garamond","Adobe Garamond Pro",Georgia,serif;
   --sans:"Inter Tight","Helvetica Neue",Arial,sans-serif;
   --g:clamp(18px,4vw,56px);
   --ease:cubic-bezier(.2,.7,.2,1);
@@ -57,7 +57,7 @@ h1,h2{margin:0;font-weight:400}
 
 .logo{position:absolute;left:var(--g);right:var(--g);bottom:clamp(36px,7vh,80px);font-family:var(--serif);font-weight:400;
   font-size:clamp(76px,15.5vw,250px);line-height:.82;letter-spacing:-.02em;
-  font-variation-settings:"opsz" 96;opacity:calc(1 - var(--h)*1.25)}
+  opacity:calc(1 - var(--h)*1.25)}
 .logo__row{display:flex;gap:calc(var(--h)*.12em)}
 .logo__row--a{transform:translateX(calc(var(--h)*-8vw))}
 .logo__row--b{justify-content:flex-end;font-style:italic;color:var(--brass);margin-top:-.02em;transform:translateX(calc(var(--h)*8vw))}
